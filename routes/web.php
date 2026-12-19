@@ -3,7 +3,6 @@
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\UserController;
-use App\Models\Post;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -46,3 +45,11 @@ Route::get('/post/{post:slug}', [PostController::class, 'show'])->name('post.sho
 
 // products related
 Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+
+Route::get('/practice', function(){
+    return view('practice');
+})->name('practice');
+
+Route::get('/api-explorer', function(){
+    return view('api-explorer');
+})->name('api-explorer');

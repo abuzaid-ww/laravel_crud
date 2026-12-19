@@ -36,6 +36,14 @@
                             <a class="nav-link" href="<?= route('products.index') ?>">Products</a>
                         </li>
 
+                        <li class="nav-item">
+                            <a class="nav-link" href="<?= route('practice') ?>">Practice</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="<?= route('api-explorer') ?>">Api Explorer</a>
+                        </li>
+
 
                         <!-- Dropdown -->
                         <li class="nav-item dropdown">

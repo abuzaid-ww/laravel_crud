@@ -116,8 +116,7 @@
                                                 required autocomplete="new-password">
                                         </div>
 
-                                        <button type="submit" id="submitBtn"
-                                            class="btn btn-primary btn-lg w-100 fs-6 fw-semibold">
+                                        <button type="submit" id="submitBtn" class="btn btn-primary btn-lg w-100 fs-6 fw-semibold">
                                             Create Account <i class="bi bi-arrow-right ms-1"></i>
                                         </button>
 

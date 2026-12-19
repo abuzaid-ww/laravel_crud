@@ -1,0 +1,19 @@
+
+/* API Explorer page styling */
+
+#apiExplorerPosts .card {
+    height: 100%;
+    transition: transform 0.2s ease;
+}
+
+#apiExplorerPosts .card:hover {
+    transform: translateY(-3px);
+}
+
+.api-explorer-card-title {
+    text-transform: capitalize;
+}
+
+.api-explorer-card-body {
+    min-height: 100px;
+}
