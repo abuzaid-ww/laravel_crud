@@ -1,0 +1,948 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+// Reset
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: $font-family;
+  background: $background;
+  color: $text-primary;
+  font-size: $body-1;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+// Main layout
+.accounts-dashboard {
+  display: flex;
+  min-height: 100vh;
+}
+
+.accounts-main {
+  flex: 1;
+  min-width: 0;
+}
+
+// Sidebar =================
+.accounts-sidebar {
+  width: 250px;
+  min-width: 250px;
+  background: $white;
+  border-right: 1px solid $border-color;
+  padding: 35px 0;
+
+  .logo {
+    padding: 0 35px;
+    margin-bottom: 55px;
+  }
+
+  .nav-menu {
+    list-style: none;
+  }
+
+  li {
+    margin-bottom: 8px;
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    padding: 17px 35px;
+    color: $text-light;
+    font-size: $body-large;
+    font-weight: 500;
+    position: relative;
+    @include transition;
+
+    svg path {
+      @include transition;
+    }
+    &:hover,
+    &.active {
+      color: $primary-4;
+      svg path {
+        fill: $primary-4;
+      }
+    }
+
+    &.active::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 6px;
+      height: 100%;
+      background: $primary-4;
+      border-radius: 0 5px 5px 0;
+    }
+  }
+}
+
+// Header =================
+.accounts-header {
+  @include flex-between;
+  min-height: 100px;
+  padding: 20px 40px;
+  background: $white;
+  border-bottom: 1px solid $border-color;
+  gap: 20px;
+
+  &__title {
+    font-size: $heading-1;
+    font-weight: 600;
+    color: $primary-2;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+
+    &__mbl {
+      display: none;
+    }
+  }
+
+  .search-box {
+    width: 255px;
+    padding: 14px 20px;
+    border-radius: 30px;
+    background: $background;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: $text-secondary;
+
+    input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      font-size: $body-2;
+      &::placeholder {
+        color: $text-secondary;
+      }
+    }
+  }
+
+  .header-icon {
+    @include grid-center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: $background;
+    svg path {
+      @include transition;
+    }
+    &:hover {
+      svg path {
+        fill: $primary-4;
+      }
+    }
+  }
+
+  .profile {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+}
+
+// Dashboard content
+.accounts-content {
+  padding: 30px 40px;
+}
+
+// Summary cards
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px;
+  margin-bottom: 25px;
+}
+
+.summary-card {
+  @include flex-center;
+  @include card-style;
+  padding: 25px;
+  gap: 15px;
+  min-width: 0;
+
+  .icon-box {
+    @include grid-center;
+  }
+
+  .label {
+    color: $text-secondary;
+    font-size: $body-1;
+    margin-bottom: 8px;
+  }
+
+  .amount {
+    color: $text-primary;
+    font-size: 25px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}
+
+// Dashboard grid
+.accounts-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(350px, 1fr);
+  grid-template-areas:
+    "transactions card"
+    "chart invoices";
+  gap: 30px;
+}
+
+.grid-transactions {
+  grid-area: transactions;
+}
+
+.grid-card {
+  grid-area: card;
+}
+
+.grid-chart {
+  grid-area: chart;
+}
+
+.grid-invoices {
+  grid-area: invoices;
+}
+
+.accounts-section {
+  min-width: 0;
+  margin-bottom: 5px;
+
+  &__header {
+    @include flex-between;
+    margin-bottom: 20px;
+
+    h2 {
+      color: $text-heading;
+      font-size: $heading-2;
+      font-weight: 600;
+    }
+
+    .btn-all {
+      color: $text-heading;
+      font-size: $body-1;
+      font-weight: 600;
+    }
+  }
+}
+
+.content-card {
+  @include card-style;
+  padding: 25px;
+}
+
+// Transactions
+.transaction-list {
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 236px;
+}
+
+.transaction-item {
+  display: grid;
+  grid-template-columns: 55px minmax(156px, 1.5fr) minmax(60px, 1fr) minmax(70px, 1fr) minmax(65px, 1fr) auto;
+  align-items: center;
+  gap: 25px;
+  // padding: 12px 0;
+
+  &__icon {
+    @include grid-center;
+  }
+
+  &__info {
+    min-width: 0;
+
+    h4 {
+      font-size: $body-1;
+      font-weight: 500;
+      margin-bottom: 7px;
+    }
+
+    span {
+      color: $text-secondary;
+      font-size: $body-2;
+    }
+  }
+
+  .category,
+  .account-number,
+  .status {
+    color: $text-secondary;
+    white-space: nowrap;
+  }
+
+  .amount {
+    text-align: right;
+    font-weight: 500;
+    white-space: nowrap;
+
+    &.negative {
+      color: $danger;
+    }
+
+    &.positive {
+      color: $success;
+    }
+  }
+}
+
+// Bank card
+.bank-card {
+  color: $white;
+  background: $dark-blue-gradient;
+  border-radius: $radius-card;
+  overflow: hidden;
+  min-height: 236px;
+
+  font-family: $font-family-lato;
+  font-weight: 400;
+
+  &__top {
+    padding: 24px 26px;
+    @include flex-between;
+
+    span {
+      display: block;
+      font-size: 12px;
+    }
+
+    strong {
+      font-size: $heading-4;
+      font-weight: 600;
+    }
+  }
+
+  &__details {
+    display: flex;
+    gap: 66px;
+    padding: 0px 26px 40px;
+
+    span {
+      display: block;
+      font-size: 12px;
+      opacity: 0.8;
+      margin-bottom: 2px;
+    }
+
+    strong {
+      font-size: $body-2;
+      font-weight: 600;
+    }
+  }
+
+  &__number {
+    @include flex-between;
+    gap: 10px;
+    padding: 22px 26px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0) 100%);
+    font-size: 18px;
+  }
+}
+
+// Chart
+.chart-card {
+  min-height: 364px;
+  padding: 28px 30px;
+
+  .chart-summary {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .chart-legend {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    color: $text-secondary;
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    input {
+      position: absolute;
+      opacity: 0;
+    }
+
+    i {
+      width: 15px;
+      height: 15px;
+      border-radius: 5px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .debit {
+      background: #4c78ff;
+      box-shadow: inset 0 0 15px #11348580;
+    }
+
+    .credit {
+      background: #ff82ac;
+      box-shadow: inset 0 0 15px #ac0d6c80;
+    }
+
+    input:not(:checked) + i {
+      opacity: 0.3;
+    }
+  }
+
+  #chart-summary {
+    font-size: 16px;
+    color: $text-secondary;
+
+    span {
+      color: $text-heading;
+    }
+  }
+
+  .chart-area {
+    width: 100%;
+    // min-height: 250px;
+
+    svg {
+      width: 100%;
+      height: auto;
+      overflow: visible;
+
+      rect {
+        cursor: pointer;
+      }
+    }
+  }
+
+  #chart-tooltip {
+    position: fixed;
+    display: none;
+    background: $primary-2;
+    color: $white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    z-index: 9999;
+    pointer-events: none;
+    transform: translateX(-50%);
+  }
+}
+
+// Invoices
+.invoice-list {
+  padding: 30px 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+  min-height: 364px;
+}
+
+.invoice-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  .invoice-icon {
+    @include grid-center;
+  }
+
+  &__info {
+    flex: 1;
+    min-width: 0;
+
+    h4 {
+      color: $text-light;
+      font-size: $body-1;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    span {
+      color: $text-secondary;
+      font-size: $body-2;
+    }
+  }
+
+  .invoice-amount {
+    color: $text-secondary;
+    white-space: nowrap;
+  }
+}
+
+#openSideBar,
+#closeSideBar {
+  display: none;
+}
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s ease;
+
+  &.show {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+// Tablet
+@media (max-width: $large-desktop) {
+  // header
+  .accounts-header {
+    min-height: 85px;
+    padding: 20px 30px 20px 25px;
+
+    &__title {
+      font-size: 25px;
+    }
+    &__actions {
+      gap: 20px;
+    }
+    .header-icon {
+      width: 40px;
+      height: 40px;
+      svg {
+        width: 18px;
+        height: 18px;
+      }
+    }
+    .search-box {
+      padding: 10px 20px;
+      input {
+        font-size: 12px;
+      }
+    }
+    .profile {
+      width: 45px;
+      height: 45px;
+    }
+  }
+
+  // sidebar
+  .accounts-sidebar {
+    padding: 28px 0;
+    width: 230px;
+    min-width: 230px;
+    .logo {
+      padding: 0 30px;
+      margin-bottom: 35px;
+    }
+
+    .nav-menu li a {
+      gap: 20px;
+      padding: 15px 30px;
+      font-size: $body-1;
+    }
+  }
+
+  .accounts-content {
+    padding: 25px;
+  }
+
+  .summary-card {
+    border-radius: 20px;
+    padding: 20px 16px;
+    gap: 12px;
+
+    .icon-box {
+      svg {
+        width: 50px;
+        height: 50px;
+      }
+    }
+
+    .label {
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    .amount {
+      font-size: $body-1;
+    }
+  }
+
+  .accounts-grid {
+    grid-template-columns: minmax(0, 2fr) minmax(230px, 1fr);
+  }
+  .accounts-section {
+    &__header {
+      margin-bottom: 16px;
+
+      h2 {
+        font-size: 18px;
+      }
+
+      .btn-all {
+        font-size: $body-2;
+      }
+    }
+  }
+
+  .transaction-list {
+    padding: 15px 18px;
+    min-height: 170px;
+  }
+
+  .transaction-item {
+    grid-template-columns: 46px minmax(118px, 1.5fr) minmax(54px, 1fr) minmax(56px, 1fr) minmax(50px, 1fr) auto;
+    gap: 10px;
+    font-size: 12px;
+
+    &__icon {
+      svg {
+        width: 40px;
+        height: 40px;
+      }
+    }
+
+    &__info {
+      h4 {
+        font-size: 12px;
+        margin-bottom: 4px;
+      }
+      span {
+        font-size: 12px;
+      }
+    }
+  }
+
+  .bank-card {
+    min-height: 170px;
+
+    &__top {
+      padding: 17px 20px;
+
+      span {
+        font-size: 11px;
+      }
+      strong {
+        font-size: 16px;
+      }
+    }
+
+    &__details {
+      gap: 40px;
+      padding: 0px 20px 15px;
+      span {
+        font-size: 11px;
+        margin: 0;
+      }
+      strong {
+        font-size: 13px;
+      }
+    }
+    &__number {
+      padding: 16px 20px;
+      font-size: 15px;
+      svg {
+        width: 27px;
+        height: 18px;
+      }
+    }
+  }
+
+  .chart-card {
+    min-height: 270px;
+    padding: 18px;
+
+    #chart-summary {
+      font-size: 12px;
+    }
+    .chart-legend {
+      gap: 20px;
+      font-size: 12px;
+    }
+    .chart-summary {
+      margin-bottom: 14px;
+    }
+  }
+
+  .invoice-list {
+    padding: 20px;
+    gap: 17px;
+    min-height: 270px;
+
+    svg {
+      width: 45px;
+      height: 45px;
+    }
+
+    .invoice-item {
+      gap: 12px;
+      font-size: 13px;
+
+      &__info {
+        h4 {
+          font-size: 13px;
+          margin-bottom: 4px;
+          color: $text-heading;
+        }
+        span {
+          font-size: 12px;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: #{$desktop - 1px}) {
+  #openSideBar {
+    border: none;
+    background-color: transparent;
+    display: block;
+  }
+
+  #closeSideBar {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 230px;
+    z-index: 1001;
+    cursor: pointer;
+    background: $white;
+    padding: 1rem;
+    border: 1px solid $border-color;
+    border-radius: 0 8px 8px 0;
+
+    transform: translateX(-100%);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      transform 0.3s ease,
+      opacity 0.3s ease,
+      visibility 0.3s;
+
+    &.show {
+      transform: translateX(0);
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+
+  .accounts-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+
+    z-index: 1000;
+    transform: translateX(-100%);
+    @include transition(transform, 0.3s);
+
+    // transform: translateX(0);
+    &.show {
+      transform: translateX(0);
+
+      #closeSideBar {
+        transform: translateX(100%);
+      }
+    }
+  }
+}
+// Mobile ===========================================================
+@media (max-width: #{$tablet - 1px}) {
+  .accounts-header {
+    min-height: 140px;
+    padding: 22px 20px;
+    flex-flow: row wrap;
+
+    &__title {
+      font-size: 20px;
+    }
+    .profile {
+      width: 35px;
+      height: 35px;
+    }
+    .search-box,
+    .header-icon {
+      display: none;
+    }
+
+    &__actions {
+      &__mbl {
+        display: block;
+        width: 100%;
+
+        .search-box {
+          display: flex;
+          width: 100%;
+
+          input {
+            font-size: 13px;
+          }
+        }
+      }
+    }
+  }
+
+  // cards
+  .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 22px;
+  }
+
+  // all grid
+  .accounts-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "transactions"
+      "card"
+      "chart"
+      "invoices";
+  }
+}
+
+@media (max-width: $mobile) {
+  .summary-card {
+    border-radius: 15px;
+    gap: 10px;
+
+    .icon-box svg {
+      width: 45px;
+      height: 45px;
+    }
+  }
+
+  .accounts-grid {
+    gap: 22px;
+  }
+
+  .accounts-section {
+    margin-bottom: 0;
+
+    &__header {
+      margin-bottom: 12px;
+
+      h2 {
+        font-size: 16px;
+      }
+
+      .btn-all {
+        font-size: 14px;
+      }
+    }
+  }
+
+  .content-card {
+    border-radius: 15px;
+  }
+
+  .transaction-list {
+    padding: 20px;
+  }
+
+  .transaction-item {
+    grid-template-columns: 46px 1fr auto;
+    gap: 12px;
+
+    &__icon svg {
+      width: 45px;
+      height: 45px;
+    }
+    &__info h4 {
+      font-size: 14px;
+    }
+
+    .category,
+    .account-number,
+    .status {
+      display: none;
+    }
+
+    .amount {
+      justify-self: end;
+    }
+  }
+
+  .bank-card {
+    &__top {
+      padding: 21px 23px;
+      span {
+        font-size: 13px;
+      }
+      strong {
+        font-size: 18px;
+      }
+    }
+
+    &__details {
+      gap: 74px;
+      padding: 4px 23px 17px;
+      span {
+        font-size: 12px;
+      }
+      strong {
+        font-size: 15px;
+      }
+    }
+
+    &__number {
+      padding: 16px 31px;
+      font-size: 17px;
+
+      svg {
+        width: 41px;
+        height: 28px;
+      }
+    }
+  }
+
+  .chart-card {
+    padding: 18px 20px;
+    min-height: 200px;
+
+    .chart-summary {
+      justify-content: end;
+    }
+
+    #chart-summary {
+      display: none;
+    }
+  }
+
+  .invoice-list {
+    .invoice-item__info h4 {
+      font-size: 14px;
+    }
+  }
+}

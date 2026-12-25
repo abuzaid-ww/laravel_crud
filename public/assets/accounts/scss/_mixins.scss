@@ -1,0 +1,31 @@
+@use "variables" as *;
+
+// Flexbox
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// Grid center
+@mixin grid-center {
+  display: grid;
+  place-items: center;
+}
+
+// Card styling
+@mixin card-style {
+  background: $white;
+  border-radius: $radius-card;
+}
+
+// Smooth transition
+@mixin transition($property: all, $duration: 0.2s) {
+  transition: $property $duration ease;
+}

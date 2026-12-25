@@ -3,11 +3,14 @@
     "type": "module",
     "scripts": {
         "dev": "vite",
-        "build": "vite build"
+        "build": "vite build",
+        "scss:watch": "sass --watch public/assets/accounts/scss/accounts.scss:public/assets/accounts/css/accounts.css",
+        "scss:build": "sass public/assets/accounts/scss/accounts.scss:public/assets/accounts/css/accounts.css --style=compressed"
     },
     "devDependencies": {
         "axios": "^1.6.4",
         "laravel-vite-plugin": "^1.0.0",
+        "sass": "^2.3.0",
         "vite": "^5.0.0"
     }
 }
