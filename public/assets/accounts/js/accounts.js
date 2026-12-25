@@ -166,6 +166,15 @@ $(document).ready(function () {
 
   renderDebitCreditChart();
 
+  // Hide tooltip on scroll or outside click/touch
+  $(window).on("scroll", () => $("#chart-tooltip").hide());
+
+  $(document).on("click touchstart", function (e) {
+    if (!$(e.target).closest("#debit-credit-chart rect").length) {
+      $("#chart-tooltip").hide();
+    }
+  });
+
   // Resize chart
   let resizeTimer;
 
